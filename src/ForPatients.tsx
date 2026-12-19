@@ -16,7 +16,7 @@ const products = [
     icon: Bath,
     title: 'Bathroom Safety',
     desc: 'Equipment that helps prevent falls in the bathroom — the most common place for injuries at home.',
-    items: ['Shower chairs you can sit on safely', 'Benches to help get in and out of the tub', 'Grab bars and safety rails', 'Raised toilet seats and bedside commodes'],
+    items: ['Shower chairs you can sit on safely', 'Benches to help get in and out of the tub', 'Bathtub and toilet safety rails', 'Raised toilet seats and bedside commodes'],
   },
   {
     icon: Package,
@@ -28,13 +28,13 @@ const products = [
     icon: Cross,
     title: 'Ostomy & Catheter Supplies',
     desc: 'Monthly medical supplies shipped discreetly to your door, refilled before you run out.',
-    items: ['Ostomy pouches, barriers and accessories', 'Catheters and drainage supplies', 'Irrigation supplies and accessories'],
+    items: ['Ostomy pouches, barriers and accessories', 'Catheters and drainage supplies', 'Leg bags and bedside drainage bags'],
   },
   {
     icon: Accessibility,
     title: 'Walking & Mobility Aids',
     desc: 'Simple, sturdy equipment to help you or your loved one get around safely.',
-    items: ['Canes and quad canes', 'Walkers and rollators', 'Crutches and transport chairs'],
+    items: ['Canes and quad canes', 'Walkers and rollators', 'Forearm and underarm crutches'],
   },
 ];
 
@@ -147,6 +147,9 @@ export default function ForPatients() {
           </div>
           <p className="text-center text-stone-500 text-sm mt-8">
             Not sure what you need? Call us — we'll help you figure it out, free of charge.
+          </p>
+          <p className="text-center mt-3">
+            <a href="/products" className="font-semibold text-red-600 hover:text-red-700">See every product we supply →</a>
           </p>
         </div>
       </section>

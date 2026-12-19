@@ -4,6 +4,10 @@ import App from './App.tsx';
 import ForProviders from './ForProviders.tsx';
 import ForPatients from './ForPatients.tsx';
 import PrivacyPolicy from './PrivacyPolicy.tsx';
+import Products from './Products.tsx';
+import ProductCategory from './ProductCategory.tsx';
+import IllinoisMedicaid from './IllinoisMedicaid.tsx';
+import { CATEGORIES, findCategory } from './lib/categories';
 
 import Login from './Login.tsx';
 import Signup from './Signup.tsx';
@@ -16,7 +20,7 @@ import ResetPassword from './ResetPassword.tsx';
 
 import './index.css';
 
-const path = window.location.pathname;
+const path = window.location.pathname.replace(/\/+$/, '') || '/';
 
 // Per-route SEO titles & descriptions
 const SEO: Record<string, { title: string; description: string }> = {
@@ -28,6 +32,15 @@ const SEO: Record<string, { title: string; description: string }> = {
     title: 'For Patients & Caregivers | Home Medical Supplies – DME Medical Logistics',
     description: 'Bath safety, incontinence, ostomy, catheter, and mobility supplies delivered to your home in Chicagoland. One phone call — we work with your doctor and insurance. Call (630) 885-0414.',
   },
+  '/products': {
+    title: 'Home Medical Supplies in Chicagoland | Products – DME Medical Logistics',
+    description: 'Bath safety, incontinence, ostomy, catheter and mobility supplies, breast pumps, and walking boots and braces, delivered to the home across Chicagoland.',
+  },
+  '/illinois-medicaid': {
+    title: 'Illinois Medicaid Medical Supplies in Chicagoland – DME Medical Logistics',
+    description: 'Licensed Illinois HME supplier enrolled with Illinois Medicaid. We verify eligibility, request prior approval when needed, and deliver medical supplies to the home across Chicagoland.',
+  },
+  ...Object.fromEntries(CATEGORIES.map(c => [`/products/${c.slug}`, { title: c.seoTitle, description: c.seoDescription }])),
   '/privacy': {
     title: 'Privacy Policy & Terms of Use | DME Medical Logistics',
     description: 'How DME Medical Logistics collects, uses, and protects patient and referral information, in accordance with HIPAA Privacy and Security Rules.',
@@ -40,8 +53,17 @@ if (seo) {
   document.querySelector('link[rel="canonical"]')?.setAttribute('href', `https://www.dmemedicallogistics.com${path}`);
 }
 
+const categorySlug = path.startsWith('/products/') ? path.slice('/products/'.length) : '';
+const category = categorySlug ? findCategory(categorySlug) : undefined;
+
 let component;
-if (path === '/providers') {
+if (category) {
+  component = <ProductCategory category={category} />;
+} else if (path === '/products') {
+  component = <Products />;
+} else if (path === '/illinois-medicaid') {
+  component = <IllinoisMedicaid />;
+} else if (path === '/providers') {
   component = <ForProviders />;
 } else if (path === '/patients') {
   component = <ForPatients />;

@@ -9,7 +9,7 @@ interface HeaderProps {
 const NAV_LINKS = [
   { href: '/providers', label: 'For Providers' },
   { href: '/patients', label: 'For Patients & Caregivers' },
-  { href: '/#products', label: 'Products' },
+  { href: '/products', label: 'Products' },
   { href: '/#insurance', label: 'Insurance' },
   { href: '/#contact', label: 'Contact' },
 ];

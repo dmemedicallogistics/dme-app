@@ -3,7 +3,7 @@ import Footer from './Footer';
 import {
   CheckCircle, Clock, MapPin, Truck, Shield,
   Bath, Package, Stethoscope, HeartHandshake, Phone, Mail, ArrowRight,
-  CircleDot, Droplets, Accessibility,
+  CircleDot, Droplets, Accessibility, Baby,
 } from 'lucide-react';
 
 const trustItems = [
@@ -16,13 +16,15 @@ const trustItems = [
 
 const products = [
   {
+    slug: 'bath-safety',
     icon: Bath,
     title: 'Bath Safety Equipment',
     badge: 'Core specialty',
     desc: 'Fall-prevention essentials that help patients stay safe and independent at home.',
-    items: ['Shower chairs & bath stools', 'Tub transfer benches', 'Grab bars & safety rails', 'Raised toilet seats & commodes'],
+    items: ['Shower chairs & bath stools', 'Tub transfer benches', 'Tub & toilet safety rails', 'Raised toilet seats & commodes'],
   },
   {
+    slug: 'incontinence-supplies',
     icon: Package,
     title: 'Incontinence Supplies',
     badge: 'Core specialty',
@@ -30,22 +32,39 @@ const products = [
     items: ['Adult briefs & pull-ups', 'Bladder control liners & pads', 'Disposable & reusable underpads'],
   },
   {
+    slug: 'ostomy-supplies',
     icon: CircleDot,
     title: 'Ostomy Supplies',
     desc: 'Reliable monthly supplies with refills coordinated so nothing runs out.',
     items: ['Pouches & skin barriers', 'Flanges & wafers', 'Adhesives, removers & accessories'],
   },
   {
+    slug: 'urological-supplies',
     icon: Droplets,
     title: 'Urological Supplies',
     desc: 'Sterile catheter and collection supplies, shipped discreetly to the door.',
-    items: ['Intermittent & external catheters', 'Drainage bags & accessories', 'Irrigation supplies'],
+    items: ['Intermittent & external catheters', 'Drainage bags & accessories', 'Female urinary collection devices'],
   },
   {
+    slug: 'mobility-aids',
     icon: Accessibility,
     title: 'Mobility Aids',
     desc: 'Everyday walking aids that pair naturally with our bath safety line.',
-    items: ['Canes & quad canes', 'Walkers & rollators', 'Crutches & transport chairs'],
+    items: ['Canes & quad canes', 'Walkers & rollators', 'Forearm & underarm crutches'],
+  },
+  {
+    slug: 'breast-pumps',
+    icon: Baby,
+    title: 'Breast Pumps',
+    desc: 'Electric and manual breast pumps for new and expecting mothers, shipped to the home.',
+    items: ['Double electric breast pumps', 'Manual breast pumps', 'Replacement parts & accessories'],
+  },
+  {
+    slug: 'walking-boots-and-braces',
+    icon: Shield,
+    title: 'Walking Boots & Braces',
+    desc: 'Ready-made support for recovery after a fracture, sprain or surgery.',
+    items: ['Tall & short walking boots', 'Knee immobilizers & braces', 'Ankle braces'],
   },
 ];
 
@@ -135,8 +154,8 @@ export default function App() {
             <p className="text-lg text-stone-600 max-w-2xl mx-auto">Specialists in bath safety and incontinence — with a full catalog of home medical supplies, all delivered to the door</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {products.map(({ icon: Icon, title, badge, desc, items }) => (
-              <div key={title} className="card p-8 hover:shadow-lift transition-shadow">
+            {products.map(({ slug, icon: Icon, title, badge, desc, items }) => (
+              <a key={title} href={`/products/${slug}`} className="card block p-8 hover:border-red-600 hover:shadow-lift transition-all">
                 <div className="flex items-start justify-between mb-5">
                   <div className="w-14 h-14 bg-red-50 border border-red-100 rounded-2xl flex items-center justify-center">
                     <Icon className="h-7 w-7 text-red-600" />
@@ -155,7 +174,8 @@ export default function App() {
                     </li>
                   ))}
                 </ul>
-              </div>
+                <span className="inline-flex items-center gap-2 font-semibold text-red-600 text-sm mt-5">Learn more <ArrowRight className="h-4 w-4" /></span>
+              </a>
             ))}
           </div>
           {/* Full-service banner */}

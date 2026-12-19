@@ -24,7 +24,8 @@ export default function Footer() {
               {[
                 ['/providers', 'For Healthcare Providers'],
                 ['/patients', 'For Patients & Caregivers'],
-                ['/#products', 'Products & Services'],
+                ['/products', 'Products'],
+                ['/illinois-medicaid', 'Illinois Medicaid'],
                 ['/#insurance', 'Insurance & Coverage'],
                 ['/intake-form.pdf.pdf', 'Download Intake Form'],
                 ['/login', 'Provider Portal'],
