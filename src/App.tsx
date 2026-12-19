@@ -3,7 +3,7 @@ import Footer from './Footer';
 import {
   CheckCircle, Clock, MapPin, Truck, Shield,
   Bath, Package, Stethoscope, HeartHandshake, Phone, Mail, ArrowRight,
-  CircleDot, Droplets, Cross, Accessibility,
+  CircleDot, Droplets, Accessibility,
 } from 'lucide-react';
 
 const trustItems = [
@@ -40,12 +40,6 @@ const products = [
     title: 'Urological Supplies',
     desc: 'Sterile catheter and collection supplies, shipped discreetly to the door.',
     items: ['Intermittent & external catheters', 'Drainage bags & accessories', 'Irrigation supplies'],
-  },
-  {
-    icon: Cross,
-    title: 'Wound Care Supplies',
-    desc: 'Dressings and supplies for wound management at home, refilled on schedule.',
-    items: ['Gauze, dressings & bandages', 'Medical tape & wraps', 'Wound cleansers'],
   },
   {
     icon: Accessibility,
@@ -85,7 +79,7 @@ export default function App() {
               Medical supplies, delivered to the patient's door.
             </h1>
             <p className="text-lg sm:text-xl text-stone-600 leading-relaxed">
-              Bath safety, incontinence, ostomy, wound care, and mobility supplies — with insurance
+              Bath safety, incontinence, ostomy, catheter, and mobility supplies — with insurance
               verification, prior authorization, and home delivery handled for you.
             </p>
           </div>

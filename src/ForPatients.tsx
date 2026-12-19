@@ -26,9 +26,9 @@ const products = [
   },
   {
     icon: Cross,
-    title: 'Ostomy, Catheter & Wound Care',
+    title: 'Ostomy & Catheter Supplies',
     desc: 'Monthly medical supplies shipped discreetly to your door, refilled before you run out.',
-    items: ['Ostomy pouches, barriers and accessories', 'Catheters and drainage supplies', 'Dressings, gauze, tape and bandages'],
+    items: ['Ostomy pouches, barriers and accessories', 'Catheters and drainage supplies', 'Irrigation supplies and accessories'],
   },
   {
     icon: Accessibility,
@@ -60,7 +60,7 @@ export default function ForPatients() {
               The supplies you need, without the hassle.
             </h1>
             <p className="text-lg sm:text-xl text-stone-600 leading-relaxed mb-8">
-              Bath safety equipment, incontinence, ostomy, wound care, and mobility supplies delivered to your home.
+              Bath safety equipment, incontinence, ostomy, catheter, and mobility supplies delivered to your home.
               One phone call — we work with your doctor and your insurance so you don't have to.
             </p>
             <div className="flex flex-wrap gap-4 items-center">
